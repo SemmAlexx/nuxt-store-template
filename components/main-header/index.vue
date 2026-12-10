@@ -6,8 +6,8 @@
           <p>smart wallet</p>
         </div>
         <div class="header-menu__item">
-          <p>about</p>
-          <p>review</p>
+          <a href="#preview">preview</a>
+          <a href="#gallery">sample gallery</a>
         </div>
       </div>
     </div>

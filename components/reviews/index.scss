@@ -134,3 +134,11 @@
   margin: auto;
   overflow: visible !important;
 }
+
+@media (max-width: 900px) {
+  .reviews {
+    &__buttons { width: calc(100% - 12px); }
+    &__slider { max-width: 100%; }
+    .slick-center { transform: none; }
+  }
+}

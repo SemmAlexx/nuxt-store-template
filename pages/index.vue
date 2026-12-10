@@ -1,11 +1,15 @@
 <template>
   <div class="main-wrapper" :style="{
-    background: `-webkit-linear-gradient(to right, ${getTheme.bgStyle.from==='#d8d8d9'?'#232526':'#d8d8d9'}, ${getTheme.bgStyle.to==='#ffffff'?'#414345':'#ffffff'})`,
-    background: `linear-gradient(to right, ${getTheme.bgStyle.from==='#d8d8d9'?'#232526':'#d8d8d9'}, ${getTheme.bgStyle.to==='#ffffff'?'#414345':'#ffffff'})`,
+    background: `linear-gradient(to right, ${getTheme.bgStyle.from}, ${getTheme.bgStyle.to})`,
     color:getTheme.bgStyle.color,
  }">
+    <p class="demo-banner">Frontend demonstration · sample content · no checkout</p>
     <main-header/>
     <div class="container">
+      <section id="preview" class="preview-intro">
+        <h1>Choose a finish. Preview the wallet.</h1>
+        <p>Explore the original product variants and changing color themes in this interactive frontend prototype.</p>
+      </section>
       <div class="product-wrapper">
         <div class="capers-div">
           <div class="circle-group">
@@ -21,17 +25,11 @@
         <sidebar/>
         <product :item="getTheme"/>
       </div>
-      <h1 :style="{ color:getTheme.bgStyle.color,}">
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium consectetur consequuntur debitis eaque
-        eius eligendi enim expedita iure minima minus molestiae odit, perferendis quibusdam sed sint suscipit, ut
-        voluptas. A asperiores consequatur, corporis culpa cum debitis dignissimos dolores doloribus eaque est eum
-        expedita harum inventore ipsam iste labore magni minus mollitia natus non nulla numquam odio officia omnis
-        pariatur praesentium quas quibusdam quis repellat sed sint soluta suscipit tempore tenetur veritatis voluptas
-        voluptatem. Adipisci corporis debitis magni necessitatibus? Eius nesciunt pariatur ut voluptatum. Ad, eos
-        error, est exercitationem harum, mollitia nisi odio possimus quam quasi repellendus soluta vel vitae
-        voluptates.
-      </h1>
-      <reviews/>
+      <section id="gallery" class="gallery-section" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">Sample image gallery</h2>
+        <p>These are illustrative slides from the template, not verified customer reviews.</p>
+        <reviews/>
+      </section>
     </div>
   </div>
 
@@ -73,6 +71,17 @@ export default {
 }
 </script>
 <style>
+.main-wrapper { min-height: 100vh; overflow-x: clip; }
+.demo-banner { position: relative; z-index: 201; padding: 9px 20px; background: #17191d; color: white; text-align: center; font-size: 13px; }
+.preview-intro { position: relative; z-index: 101; max-width: 900px; margin: 44px auto 0; }
+.preview-intro h1 { margin: 0 0 10px; font-size: clamp(24px, 3vw, 40px); font-weight: 500; }
+.preview-intro p, .gallery-section > p { opacity: .8; line-height: 1.5; }
+.gallery-section { position: relative; z-index: 101; margin-top: 36px; text-align: center; }
+.capers-div { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.product-wrapper > .sidebar, .product-wrapper > .product { position: relative; z-index: 101; }
+.header a { color: inherit; text-decoration: none; }
+.header a:hover { text-decoration: underline; }
+.sidebar li:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
 h1 {
   position: relative;
   z-index: 1;
@@ -87,7 +96,7 @@ h1 {
 .product-wrapper {
   display: flex;
   justify-content: space-between;
-  margin-top: 100px;
+  margin-top: 44px;
 }
 
 .circle-group, .circle-group * {
@@ -161,5 +170,29 @@ h1 {
     height: 200%;
     border-radius: 50%;
   }
+}
+
+@media (max-width: 900px) {
+  .container { padding-left: 20px; padding-right: 20px; }
+  .preview-intro { margin-top: 24px; }
+  .product-wrapper { flex-direction: column; margin-top: 26px; gap: 24px; }
+  .sidebar { max-width: none; }
+  .sidebar__wrapper { display: block; }
+  .sidebar__wrapper_nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sidebar__wrapper_nav li + li { margin-top: 0; }
+  .sidebar__wrapper_nav li { font-size: 14px; min-width: 0; }
+  .sidebar__wrapper_nav .activeTab, .sidebar__wrapper_nav li:hover { transform: none; }
+  .product__wrapper li { height: 450px; }
+  .product__wrapper li p { font-size: clamp(42px, 13vw, 80px); line-height: 1.2; }
+  .product__wrapper li img { width: min(270px, 90%); height: 390px; }
+  .reviews__buttons { width: calc(100% - 12px); }
+  .reviews__slider { max-width: 100%; }
+  .reviews__slider .slick-center { transform: none; }
+  .header-menu__item { gap: 14px; }
+  .header-menu__item a { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showAnimationCircle1, .showAnimationCircle2 { animation: none !important; }
+  .sidebar__wrapper_nav li, .product, .slick-center { transition: none !important; }
 }
 </style>

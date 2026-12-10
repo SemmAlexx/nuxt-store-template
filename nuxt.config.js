@@ -1,14 +1,16 @@
 export default {
+    telemetry: false,
+    target: 'static',
     // Global page headers: https://go.nuxtjs.dev/config-head
     head: {
-        title: 'store-template',
+        title: 'Wallet product preview — Nuxt Store',
         htmlAttrs: {
             lang: 'en'
         },
         meta: [
             {charset: 'utf-8'},
             {name: 'viewport', content: 'width=device-width, initial-scale=1'},
-            {hid: 'description', name: 'description', content: ''},
+            {hid: 'description', name: 'description', content: 'A frontend demonstration of wallet finishes and sample image galleries. No checkout.'},
             {name: 'format-detection', content: 'telephone=no'}
         ],
         link: [
@@ -41,7 +43,7 @@ export default {
         hoistUseStatements: true
     },
     // Modules: https://go.nuxtjs.dev/config-modules
-    modules: ["@nuxtjs/style-resources"],
+    modules: [],
 
     // Build Configuration: https://go.nuxtjs.dev/config-build
     build: {}

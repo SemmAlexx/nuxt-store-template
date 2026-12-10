@@ -21,3 +21,19 @@ pnpm-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# Generated output, local state and credentials
+.nuxt/
+.output/
+coverage/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.db
+*.sqlite*

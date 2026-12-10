@@ -26,28 +26,18 @@
         </div>
       </vue-slick-carousel>
       <div class="reviews__buttons">
-        <button @click="showPrev" :style="{
+        <button type="button" aria-label="Previous sample slide" @click="showPrev" :style="{
     background: `-webkit-linear-gradient(to right, ${getTheme.bgStyle.from==='#d8d8d9'?'#d8d8d9':'#232526'}, ${getTheme.bgStyle.to==='#ffffff'?'#ffffff':'#414345'})`,
     background: `linear-gradient(to right, ${getTheme.bgStyle.from==='#d8d8d9'?'#d8d8d9':'#232526'}, ${getTheme.bgStyle.to==='#ffffff'?'#ffffff':'#414345'})`
       }">
-          <svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="angle-left" role="img"
-               xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512" class="svg-inline--fa fa-angle-left fa-4x">
-            <path :fill="getTheme.bgStyle.color"
-                  d="M166.5 424.5l-143.1-152c-4.375-4.625-6.562-10.56-6.562-16.5c0-5.938 2.188-11.88 6.562-16.5l143.1-152c9.125-9.625 24.31-10.03 33.93-.9375c9.688 9.125 10.03 24.38 .9375 33.94l-128.4 135.5l128.4 135.5c9.094 9.562 8.75 24.75-.9375 33.94C190.9 434.5 175.7 434.1 166.5 424.5z"
-                  class=""></path>
-          </svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" :stroke="getTheme.bgStyle.color" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <button @click="showNext"
+        <button type="button" aria-label="Next sample slide" @click="showNext"
                 :style="{
     background: `-webkit-linear-gradient(to right, ${getTheme.bgStyle.from==='#d8d8d9'?'#d8d8d9':'#232526'}, ${getTheme.bgStyle.to==='#ffffff'?'#ffffff':'#414345'})`,
     background: `linear-gradient(to right, ${getTheme.bgStyle.from==='#d8d8d9'?'#d8d8d9':'#232526'}, ${getTheme.bgStyle.to==='#ffffff'?'#ffffff':'#414345'})`}"
         >
-          <svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="angle-right" role="img"
-               xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512" class="svg-inline--fa fa-angle-right fa-4x">
-            <path :fill="getTheme.bgStyle.color"
-                  d="M89.45 87.5l143.1 152c4.375 4.625 6.562 10.56 6.562 16.5c0 5.937-2.188 11.87-6.562 16.5l-143.1 152C80.33 434.1 65.14 434.5 55.52 425.4c-9.688-9.125-10.03-24.38-.9375-33.94l128.4-135.5l-128.4-135.5C45.49 110.9 45.83 95.75 55.52 86.56C65.14 77.47 80.33 77.87 89.45 87.5z"
-                  class=""></path>
-          </svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" :stroke="getTheme.bgStyle.color" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
     </div>

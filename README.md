@@ -1,69 +1,96 @@
-# store-template
+# Nuxt Store — Wallet Product Preview
 
-## Build Setup
+A historical Nuxt 2 / Vue 2 frontend prototype with thirteen wallet finishes,
+reactive product imagery, light/dark color themes and sample image carousels.
+The original application was already public in `dev`; this update brings a
+reviewed version into the repository's default `main` branch.
 
-```bash
-# install dependencies
-$ npm install
+![The running desktop product preview](docs/images/desktop-default.png)
 
-# serve with hot reload at localhost:3000
-$ npm run dev
+**Portfolio status:** a locally verified frontend demonstration. There is no cart,
+checkout, payment processing, inventory service, customer account or order backend.
+Gallery names and captions are explicitly illustrative, not customer testimonials.
 
-# build for production and launch server
-$ npm run build
-$ npm run start
+## What the implementation demonstrates
 
-# generate static project
-$ npm run generate
+- Reusable Vue components for the header, finish selector, product display and galleries.
+- Vuex state shared between the selected finish, product image and page colors.
+- Native radio controls with pointer and keyboard selection.
+- Thirteen existing product variants with local image assets.
+- A Vue Slick Carousel integration and nested sample image galleries.
+- A product-picker layout checked at 320, 390, 768 and 1440 pixels.
+- Static generation, a loopback-only preview and reproducible browser checks.
+
+The update preserves the original product assets and Vue 2 architecture. It removes
+generated build/editor files from the current source tree, replaces outdated native
+Sass tooling with the existing Dart Sass path, labels demo content and fixes the
+keyboard selector, narrow-screen layout and header navigation.
+
+## Run the local preview
+
+The recorded environment is Node.js 26.7.0 and npm 11.19.0. Other Node versions
+were not qualified in this update. Use the reviewed lockfile:
+
+```sh
+npm ci --ignore-scripts
+npm run generate
+npm run preview:static
 ```
 
-For detailed explanation on how things work, check out the [documentation](https://nuxtjs.org).
+Open `http://127.0.0.1:4401`. The preview serves the generated `dist/` directory
+using Node's standard HTTP module and binds to loopback. No API key, external
+account or backend is required.
 
-## Special Directories
+Select a finish, use the keyboard arrow keys in the selector, then open the sample
+gallery and move its outer carousel. See the [demo walkthrough](docs/DEMO.md) and
+[verification notes](docs/VERIFICATION.md) for exact scope.
 
-You can create the following extra directories, some of which have special behaviors. Only `pages` is required; you can delete them if you don't want to use their functionality.
+## Browser checks
 
-### `assets`
+```sh
+npx playwright install chromium
+npm test
+```
 
-The assets directory contains your uncompiled assets such as Stylus or Sass files, images, or fonts.
+Build with `npm run generate` first. The eight browser checks cover product state,
+all thirteen choices, keyboard interaction, header anchors, carousel controls and
+the four viewport widths. External browser requests are blocked during the tests.
+Screenshots are real Chromium captures of the running static app; no visual
+regression baseline or complete accessibility certification is claimed.
 
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/assets).
+## Source map
 
-### `components`
+| Location | Responsibility |
+| --- | --- |
+| `pages/index.vue` | Page composition, theme animation, demo label and layout |
+| `store/main.js` | Shared finish/theme state |
+| `components/sidebar/` | Finish controls |
+| `components/product/` | Product image variants |
+| `components/reviews/` | Sample carousel presentation |
+| `assets/` | Existing images, font files and styles |
+| `scripts/serve-demo.mjs` | Local static preview |
+| `tests/portfolio.spec.js` | Browser regression checks |
 
-The components directory contains your Vue.js components. Components make up the different parts of your page and can be reused and imported into your pages, layouts and even other components.
+## Legacy dependency status
 
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/components).
+Nuxt 2 reached end of life and no longer receives community security patches.
+See the [official Nuxt 2 notice](https://nuxt.com/docs/2.x/getting-started/deployment-targets).
+This snapshot retains Nuxt 2 / Vue 2 as a historical engineering example. It is
+**not a production commerce starter** and the Nuxt development/SSR server should
+not be exposed as a public service from this snapshot.
 
-### `layouts`
+Compatible dependency fixes reduced the audit findings, but unresolved legacy
+advisories remain, including high and critical reports. Exact counts are recorded
+in [verification notes](docs/VERIFICATION.md). A supported-framework migration and
+new security qualification would be separate work; a successful local build is
+not a security clearance.
 
-Layouts are a great help when you want to change the look and feel of your Nuxt app, whether you want to include a sidebar or have distinct layouts for mobile and desktop.
+## Rights and provenance
 
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/layouts).
+No project-wide open-source license has been selected. Third-party components
+retain their licenses; the Kanit font's original embedded copyright notices and
+full SIL OFL are preserved. Original image provenance and commercial reuse rights
+have not been independently established. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
-
-### `pages`
-
-This directory contains your application views and routes. Nuxt will read all the `*.vue` files inside this directory and setup Vue Router automatically.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/get-started/routing).
-
-### `plugins`
-
-The plugins directory contains JavaScript plugins that you want to run before instantiating the root Vue.js Application. This is the place to add Vue plugins and to inject functions or constants. Every time you need to use `Vue.use()`, you should create a file in `plugins/` and add its path to plugins in `nuxt.config.js`.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/plugins).
-
-### `static`
-
-This directory contains your static files. Each file inside this directory is mapped to `/`.
-
-Example: `/static/robots.txt` is mapped as `/robots.txt`.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/static).
-
-### `store`
-
-This directory contains your Vuex store files. Creating a file in this directory automatically activates Vuex.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/store).
+The [previous scaffold README](docs/ORIGINAL_README.md) is retained as historical
+documentation. Its generic deployment instructions do not qualify a current release.

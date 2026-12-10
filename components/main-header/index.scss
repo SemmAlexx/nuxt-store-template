@@ -8,16 +8,19 @@
   &-menu {
     display: flex;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
 
     &__logo {
 
     }
 
     &__item {
-      max-width: 150px;
-      width: 100%;
+      width: auto;
       display: flex;
       justify-content: space-between;
+      gap: 24px;
+      a { white-space: nowrap; }
     }
   }
 

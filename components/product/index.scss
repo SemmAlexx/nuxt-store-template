@@ -44,3 +44,14 @@
 
 
 }
+
+@media (max-width: 900px) {
+  .product {
+    max-width: 100%;
+    &__wrapper li {
+      height: 450px;
+      p { font-size: clamp(42px, 13vw, 80px); line-height: 1.2; }
+      img { width: min(270px, 90%); height: 390px; }
+    }
+  }
+}

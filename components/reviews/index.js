@@ -16,6 +16,7 @@ export default {
                 "infinite": true,
                 "speed": 500,
                 "slidesToShow": 3,
+                "responsive": [{"breakpoint": 900, "settings": {"slidesToShow": 1, "centerMode": false}}],
                 "slidesToScroll": 1,
                 "arrows": false,
                 "draggable": false
@@ -40,23 +41,23 @@ export default {
             },
             reviews: [
                 {
-                    name: 'Homer',
-                    review: 'I think this card holder is very good',
+                    name: 'Sample gallery A',
+                    review: 'Illustrative template image set. Not a verified customer review.',
                     images: [review1, review2, review1, review1, review1]
                 },
                 {
-                    name: 'Antony',
-                    review: 'Really pleased by what you received, it is of very good quality',
+                    name: 'Sample gallery B',
+                    review: 'Sample caption for the frontend carousel demonstration.',
                     images: [review1, review2_1, review1, review1, review1]
                 },
                 {
-                    name: 'Antony',
-                    review: 'Really pleased by what you received, it is of very good quality',
+                    name: 'Sample gallery B',
+                    review: 'Sample caption for the frontend carousel demonstration.',
                     images: [review1, review2_2, review1, review1, review1]
                 },
                 {
-                    name: 'Antony',
-                    review: 'Really pleased by what you received, it is of very good quality',
+                    name: 'Sample gallery B',
+                    review: 'Sample caption for the frontend carousel demonstration.',
                     images: [review1, review1, review1, review1, review1]
                 }
             ]
